@@ -8,10 +8,5 @@ namespace States
         {
             GameManager.ui.playingStateUI();
         }
-
-        public override void OnEventRecieved(GameStateType stateType)
-        {
-            base.OnEventRecieved(stateType);
-        }
     }
 }

@@ -1,5 +1,6 @@
 using States;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
 {
@@ -22,11 +23,20 @@ public class GameController : MonoBehaviour
         stateGamePlaying = new StateGamePlaying(this);
         stateGamePaused = new StateGamePaused(this);
     }
+
+    public void OnEnable()
+    {
+        MainMenu.OnPlayButtonPressed += StartGame;
+    }
+
+    public void OnDisable()
+    {
+        MainMenu.OnPlayButtonPressed -= StartGame;
+    }
     private void Start()
     {
-        //NewGameState(stateGameMainMenu);
-        NewGameState(stateGameTutorial);
-        //NewGameState(stateGamePlaying);
+        
+        NewGameState(stateGameMainMenu);
     }
 
     private void Update()
@@ -50,5 +60,12 @@ public class GameController : MonoBehaviour
     public static GameState GetCurrentState()
     {
         return currentState;
+    }
+
+    public void StartGame()
+    {
+        Debug.Log("Starting Game");
+        NewGameState(stateGameTutorial);
+        Debug.Log("Game Started");
     }
 }

@@ -6,10 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/VintageLiving.unity
-    guid: ac868f349a74246f08921f2d026ecc04
-  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 65622aca353814c34bcc2f5c1743c006
+  - enabled: 1
+    path: Assets/Scenes/VintageLiving.unity
+    guid: ac868f349a74246f08921f2d026ecc04
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

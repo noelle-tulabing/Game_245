@@ -2,15 +2,24 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class MainMenu : MonoBehaviour
+namespace States
 {
-    public void PlayButton()
+    
+    public class MainMenu : MonoBehaviour
     {
-        SceneManager.LoadScene("VintageLiving");
-    }
+        public static event Action OnPlayButtonPressed;
+        
+        public void PlayButton()
+        {
+            Debug.Log("Play Button pressed");
+            OnPlayButtonPressed?.Invoke();
+        }
 
-    public void QuitButton()
-    {
-        Application.Quit();
+        public void QuitButton()
+        { 
+            Debug.Log("Quit Button pressed");
+            UnityEditor.EditorApplication.isPlaying = false;
+            Application.Quit();
+        }
     }
 }

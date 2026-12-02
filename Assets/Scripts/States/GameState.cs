@@ -1,5 +1,4 @@
 using UnityEngine;
-
 namespace States
 {
    public class GameState

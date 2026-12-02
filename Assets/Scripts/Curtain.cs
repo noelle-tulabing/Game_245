@@ -33,20 +33,22 @@ public class Curtain : MonoBehaviour, IClickable
     {
         if (CameraController.zoomedIn)
         {
-            if (TvPuzzle.IsSolved())
+            if (!TvPuzzle.IsSolved())
+            {
+                if (curtainMeshFilter.sharedMesh == curtainClosed)
+                {
+                    openCurtain();
+                }
+                else
+                {
+                    closeCurtain();
+                }
+            }
+            else
             {
                 showWindowIcons();
                 openCurtain();
                 windowIconFocus.OnClick();
-                return;
-            }
-            if (curtainMeshFilter.sharedMesh == curtainClosed)
-            {
-                openCurtain();
-            }
-            else
-            {
-                closeCurtain();
             }
         }
     }
