@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class HotbarInput : MonoBehaviour
+public class KeyboardInput : MonoBehaviour
 {
     [SerializeField] private int slotCount = 9;
     
