@@ -1,11 +1,14 @@
+using System;
 using UnityEngine;
 
 public class VentPuzzle : MonoBehaviour
 {
     private VentIcon[] icons;
+    public static event Action onPuzzleComplete;
 
     private void Start()
     {
+        gameObject.SetActive(true);
         icons = FindObjectsByType<VentIcon>(FindObjectsSortMode.None);
     }
 
@@ -26,11 +29,13 @@ public class VentPuzzle : MonoBehaviour
 
         puzzleComplete = true;
         Debug.Log("All vent icons solved!");
-        // open the vent, play a sound, etc.
+        onPuzzleComplete?.Invoke();
+        gameObject.SetActive(false);
     }
 
     public static bool isPuzzleComplete()
     {
         return puzzleComplete;
     }
+    
 }

@@ -7,8 +7,8 @@ public class TvPuzzle : MonoBehaviour
     private int targetHour = 12;
     private int targetMinute = 40;
     
-    public int currentHour = 0;
-    public int currentMinute = 0;
+    private int currentHour = 1;
+    private int currentMinute = 0;
 
     private static bool isSolved;
     
@@ -36,7 +36,7 @@ public class TvPuzzle : MonoBehaviour
     {
         if (isSolved) return;
         Debug.Log("Adding hour");
-        currentHour = (currentHour + 1) % 13;
+        currentHour = (currentHour % 12) + 1;
         if (currentHour < 0) currentHour += 12;
         UpdateClockDisplay();
         CheckSolution();
@@ -46,7 +46,7 @@ public class TvPuzzle : MonoBehaviour
     {
         if (isSolved) return;
         Debug.Log("Removing hour");
-        currentHour = (currentHour - 1) % 12;
+        currentHour = (currentHour + 10) % 12 + 1;   
         if (currentHour < 0) currentHour += 12;
         UpdateClockDisplay();
         CheckSolution();

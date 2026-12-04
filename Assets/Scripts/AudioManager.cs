@@ -8,6 +8,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip caseFileClip;
     public AudioClip keyClip;
     public AudioClip screwdriverClip;
+    public AudioClip tvStaticClip;
 
     private void Awake()
     {
@@ -26,6 +27,7 @@ public class AudioManager : MonoBehaviour
         Collectable.OnKeyUsed +=  PlayKeySFX;
         Collectable.OnScrewdriverUsed += PlayScrewdriverSFX;
         Inventory.OnKeyPickup += PlayKeySFX;
+        TvPuzzle.OnPuzzleSolved += PlayTvStaticSFX;
     }
 
     private void OnDisable()
@@ -34,6 +36,7 @@ public class AudioManager : MonoBehaviour
         Collectable.OnKeyUsed -= PlayKeySFX;
         Collectable.OnScrewdriverUsed -= PlayScrewdriverSFX;
         Inventory.OnKeyPickup -= PlayKeySFX;
+        TvPuzzle.OnPuzzleSolved -= PlayTvStaticSFX;
     }
 
     public void PlayBackgroundMusic(AudioClip clip)
@@ -61,6 +64,12 @@ public class AudioManager : MonoBehaviour
     private void PlayScrewdriverSFX()
     {
         backgroundMusicSource.clip = screwdriverClip;
+        backgroundMusicSource.Play();
+    }
+
+    private void PlayTvStaticSFX()
+    {
+        backgroundMusicSource.clip = tvStaticClip;
         backgroundMusicSource.Play();
     }
 }

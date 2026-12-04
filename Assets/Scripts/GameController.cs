@@ -62,7 +62,7 @@ public class GameController : MonoBehaviour
         return currentState;
     }
 
-    public void StartGame()
+    private void StartGame()
     {
         Debug.Log("Starting Game");
         NewGameState(stateGameTutorial);
