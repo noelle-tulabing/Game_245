@@ -28,7 +28,7 @@ public class Inventory : MonoBehaviour
     public static void SelectSlot(int index)
     {
         if (index < 0 || index >= inventory.Length) return;
-        inventory[index].OnClick();   // same select / swap / deselect logic as a mouse click
+        inventory[index].OnClick();   
     }
 	
 	public static Collectable getItem(int index)
@@ -47,7 +47,6 @@ public class Inventory : MonoBehaviour
             Debug.Log("error: could not add item to inventory");
             return -1;
         }
-
         if (add.CompareTag("key"))
         {
             OnKeyPickup?.Invoke();
@@ -82,6 +81,10 @@ public class Inventory : MonoBehaviour
 
     public static void deselect()
     {
+        if (slotSelected == -1)
+        {
+            return;
+        }
         inventory[slotSelected].HighlightInventorySlot();
         slotSelected = -1;
     }

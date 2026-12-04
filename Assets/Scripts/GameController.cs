@@ -35,8 +35,8 @@ public class GameController : MonoBehaviour
     }
     private void Start()
     {
-        //NewGameState(stateGameMainMenu);
-        NewGameState(stateGamePlaying);
+        NewGameState(stateGameMainMenu);
+        //NewGameState(stateGamePlaying);
     }
 
     private void Update()
