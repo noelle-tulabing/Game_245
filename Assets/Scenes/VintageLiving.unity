@@ -2871,8 +2871,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21c2d95c4eea142e2aab77ea8ee6a455, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TvPuzzle
-  currentHour: 0
-  currentMinute: 0
   clockDisplayText: {fileID: 1857113474}
 --- !u!1001 &536849333
 PrefabInstance:
@@ -12146,6 +12144,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5571527454488830806, guid: 840f00bb033e1410d8c9a7b13dbd60db, type: 3}
   m_PrefabInstance: {fileID: 3171102212123696665}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2133321405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133321399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37ebc374206aa4a888c987a7cb064074, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HotbarInput
+  slotCount: 9
 --- !u!1001 &2136001598
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12728,6 +12739,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5965405384994287471, guid: 840f00bb033e1410d8c9a7b13dbd60db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2133321402}
+    - targetCorrespondingSourceObject: {fileID: 5965405384994287471, guid: 840f00bb033e1410d8c9a7b13dbd60db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2133321405}
   m_SourcePrefab: {fileID: 100100000, guid: 840f00bb033e1410d8c9a7b13dbd60db, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

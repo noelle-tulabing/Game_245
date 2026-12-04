@@ -26,7 +26,6 @@ public class InventorySlot : MonoBehaviour, IClickable
             itemIcon.enabled = false;
             if (firstChildComp != null) 
             {
-                
                 break;
             }
         }        

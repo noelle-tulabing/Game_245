@@ -24,6 +24,12 @@ public class Inventory : MonoBehaviour
         firstOpenSlot = 0;
         slotSelected = -1;
 	}
+    
+    public static void SelectSlot(int index)
+    {
+        if (index < 0 || index >= inventory.Length) return;
+        inventory[index].OnClick();   // same select / swap / deselect logic as a mouse click
+    }
 	
 	public static Collectable getItem(int index)
     {
@@ -62,7 +68,8 @@ public class Inventory : MonoBehaviour
 
     public static int checkSelected()
     {
-        for (int i = 0; i < inventory.Length-1; i++)
+        slotSelected = -1;   // reset first so a stale value can't leak through
+        for (int i = 0; i < inventory.Length; i++)
         {
             if (inventory[i].isSelected())
             {
@@ -81,7 +88,7 @@ public class Inventory : MonoBehaviour
 
     public static void RemoveItemFromInventory(int index)
     {
-        if (index < 0 || index > inventory.Length)
+        if (index < 0 || index >= inventory.Length)
         {
             Debug.Log("error: inventory index is out of range");
             return;
