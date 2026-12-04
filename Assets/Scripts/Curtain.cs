@@ -11,10 +11,8 @@ public class Curtain : MonoBehaviour, IClickable
     
     void Start()
     {
-        curtainMeshFilter = GetComponent<MeshFilter>();
         closeCurtain();
         windowIcons.SetActive(false);
-        windowIconFocus = windowIcons.GetComponent<Focus>();
     }
 
     public void OnEnable()
@@ -33,22 +31,19 @@ public class Curtain : MonoBehaviour, IClickable
     {
         if (CameraController.zoomedIn)
         {
-            if (!TvPuzzle.IsSolved())
+            windowIconFocus.OnClick();
+            if (curtainMeshFilter.sharedMesh == curtainClosed)
             {
-                if (curtainMeshFilter.sharedMesh == curtainClosed)
-                {
-                    openCurtain();
-                }
-                else
-                {
-                    closeCurtain();
-                }
+                openCurtain();
             }
             else
             {
+                closeCurtain();
+            }
+            if (TvPuzzle.IsSolved())
+            {
                 showWindowIcons();
                 openCurtain();
-                windowIconFocus.OnClick();
             }
         }
     }

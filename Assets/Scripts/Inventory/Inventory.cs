@@ -62,16 +62,15 @@ public class Inventory : MonoBehaviour
 
     public static int checkSelected()
     {
-        for (int i = 0; i < inventory.Length; i++)
+        for (int i = 0; i < inventory.Length-1; i++)
         {
             if (inventory[i].isSelected())
             {
                 slotSelected = i;
-                return i;
+                break;
             }
         }
-        slotSelected = -1;
-        return -1;
+        return slotSelected;
     }
 
     public static void deselect()
@@ -82,6 +81,11 @@ public class Inventory : MonoBehaviour
 
     public static void RemoveItemFromInventory(int index)
     {
+        if (index < 0 || index > inventory.Length)
+        {
+            Debug.Log("error: inventory index is out of range");
+            return;
+        }
         inventory[index].removeItem();
         if (index < firstOpenSlot)
         {

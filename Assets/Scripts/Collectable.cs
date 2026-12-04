@@ -9,6 +9,7 @@ public class Collectable : MonoBehaviour, IClickable
     public static event Action OnKeyUsed;
     public static event Action OnScrewdriverUsed;
     public static event Action OnUnscrewedScrew;
+    public static event Action OnVentCoverUnscrewed;
     public Sprite icon;
     public void Start()
     {
@@ -49,6 +50,9 @@ public class Collectable : MonoBehaviour, IClickable
                     if (Player.GetScrewsUnscrewed() == 16) // idk why 
                     {
                         Inventory.RemoveItemFromInventory(Inventory.checkSelected());
+                        Destroy(item.gameObject);
+                        Inventory.deselect();
+                        OnVentCoverUnscrewed?.Invoke();
                     }
                     return true;
                 }
