@@ -11,8 +11,9 @@ public class CameraController : MonoBehaviour
     private readonly Vector3 startingPosition = new Vector3(0f, 2f, -2f);
 
     private Room currentRoom = Room.North;
-    private Tween moveTween;
-    private Tween rotateTween;
+    private static Tween moveTween;
+    private static Tween rotateTween;
+    private bool currentlyMoving;
 
     public UI UI;
     public static bool zoomedIn;
@@ -56,22 +57,32 @@ public class CameraController : MonoBehaviour
 
     public void rotateCameraLeft()
     {
+        if (IsRotating()) return;
+
         currentRoom = RoomManager.Previous(currentRoom);
         RotateTo(RoomManager.Get(currentRoom).Rotation, RotateSpeed);
     }
 
     public void rotateCameraRight()
     {
+        if (IsRotating()) return;
+
         currentRoom = RoomManager.Next(currentRoom);
         RotateTo(RoomManager.Get(currentRoom).Rotation, RotateSpeed);
     }
+
+    bool IsRotating() => rotateTween != null && rotateTween.IsActive();
+    
+    public static bool IsMoving =>
+        (moveTween != null && moveTween.IsActive()) ||
+        (rotateTween != null && rotateTween.IsActive());
 
     // ---------- Zoom ----------
 
     public void zoomCameraIn()
     {
-        if (transform.position != startingPosition)
-            return;
+        if (IsMoving) return;
+        if (transform.position != startingPosition) return;
         UI.zoomButton();
         MoveTo(RoomManager.Get(currentRoom).ZoomPosition, ZoomSpeed);
         zoomedIn = true;
@@ -79,6 +90,7 @@ public class CameraController : MonoBehaviour
 
     public void zoomOutCamera()
     {
+        if (IsMoving) return;
         RoomData room = RoomManager.Get(currentRoom);
         if (IsAtRoomZoomPosition())
         {

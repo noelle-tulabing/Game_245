@@ -16,6 +16,10 @@ public class Raycast : MonoBehaviour
 
     void Update()
     {
+        if (CameraController.IsMoving)
+        {
+            
+        }
         if (Input.GetMouseButtonDown(0))
         {
             if(GameController.GetCurrentState() == gameController.stateGamePlaying || GameController.GetCurrentState() == gameController.stateGameTutorial)

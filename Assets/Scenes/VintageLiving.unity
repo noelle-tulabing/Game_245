@@ -4739,7 +4739,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CaseFile
   fileNumber: 2
-  player: {fileID: 0}
+  player: {fileID: 495796095}
 --- !u!65 &788255986
 BoxCollider:
   m_ObjectHideFlags: 0
